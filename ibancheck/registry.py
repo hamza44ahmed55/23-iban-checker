@@ -12,8 +12,8 @@ from __future__ import annotations
 SOURCE = {
     "what": "the length and the structure of the national account number, for every country in the registry",
     "source": "SWIFT IBAN Registry, Release 99 (December 2024), as summarised in Wikipedia, International Bank Account Number",
-    "url": "https://www.swift.com/resource/iban-registry-pdf",
-    "summary_url": "https://en.wikipedia.org/wiki/International_Bank_Account_Number",
+    "url": "https://en.wikipedia.org/wiki/International_Bank_Account_Number",
+    "note": "swift.com answers automated requests with 403, so the link is the summary this list was read from",
     "read": "2026-12-30",
 }
 
