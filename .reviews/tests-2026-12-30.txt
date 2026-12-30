@@ -1,0 +1,60 @@
+run: 2026-12-30 03:30 UTC  (after the review pass)
+python: Python 3.10.12
+
+== python tests
+.......................................
+----------------------------------------------------------------------
+Ran 39 tests in 0.022s
+
+OK
+
+== browser engine checks
+browser engine: 13 checks passed
+
+== a valid number
+GB82 WEST 1234 5698 7654 32 is a valid IBAN in United Kingdom.
+  country        GB (United Kingdom)
+  characters     22
+exit=0
+
+== an Egyptian number, printed the way the registry prints it
+EG380019000500000000263180002 is a valid IBAN in Egypt.
+  country        EG (Egypt)
+  characters     29
+
+== one wrong character
+GB82WEST12345698765433 is not a valid IBAN.
+  the check digits do not match the rest of the number: if the rest is right they would be 55. 6 other single character changes would pass the check too, so it cannot say which character is wrong: compare it with the number on the paper
+exit=1
+
+== the wrong length
+EG38001900050000000026318000 is not a valid IBAN.
+  an IBAN in Egypt is 29 characters: EG, two check digits, then 25; this has 28
+
+== a letter where Germany uses a digit
+DE8937040044053201300A is not a valid IBAN.
+  character 22 of the account number should be a digit; Germany uses 18n there and this has 'A'
+
+== the registry, with its source
+87 countries in the registry, each with its own length and structure
+source: SWIFT IBAN Registry, Release 99 (December 2024), as summarised in Wikipedia, International Bank Account Number (https://www.swift.com/resource/iban-registry-pdf), read 2026-12-30
+  AD Andorra: 24 characters, the account is 8n12c
+
+== a column from a file
+7 numbers: 4 valid, 3 not
+  line 5: GB82WEST12345698765433
+    the check digits do not match the rest of the number: if the rest is right they would be 55. 6 other single character changes would pass the check too, so it cannot say which character is wrong: compare it with the number on the paper
+  line 6: EG38001900050000000026318000
+    an IBAN in Egypt is 29 characters: EG, two check digits, then 25; this has 28
+  line 8: XX0000000000000000
+    XX is not a country code in the IBAN registry this tool carries (87 countries)
+report written to /tmp/report23.csv
+exit=1
+line,typed,ok,kind,country,iban,formatted,reason
+2,GB82 WEST 1234 5698 7654 32,yes,iban,GB,GB82WEST12345698765432,GB82 WEST 1234 5698 7654 32,
+3,DE89370400440532013000,yes,iban,DE,DE89370400440532013000,DE89 3704 0044 0532 0130 00,
+4,EG380019000500000000263180002,yes,iban,EG,EG380019000500000000263180002,EG380019000500000000263180002,
+5,GB82WEST12345698765433,no,invalid,GB,GB82WEST12345698765433,,"the check digits do not match the rest of the number: if the rest is right they would be 55. 6 other single character changes would pass the check too, so it cannot say which character is wrong: compare it with the number on the paper"
+6,EG38001900050000000026318000,no,invalid,EG,EG38001900050000000026318000,,"an IBAN in Egypt is 29 characters: EG, two check digits, then 25; this has 28"
+7,NL91ABNA0417164300,yes,iban,NL,NL91ABNA0417164300,NL91 ABNA 0417 1643 00,
+8,XX0000000000000000,no,invalid,XX,XX0000000000000000,,XX is not a country code in the IBAN registry this tool carries (87 countries)
