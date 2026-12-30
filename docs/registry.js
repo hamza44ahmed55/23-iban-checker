@@ -463,10 +463,10 @@ export const registry = {
     ]
   },
   "source": {
+    "note": "swift.com answers automated requests with 403, so the link is the summary this list was read from",
     "read": "2026-12-30",
     "source": "SWIFT IBAN Registry, Release 99 (December 2024), as summarised in Wikipedia, International Bank Account Number",
-    "summary_url": "https://en.wikipedia.org/wiki/International_Bank_Account_Number",
-    "url": "https://www.swift.com/resource/iban-registry-pdf",
+    "url": "https://en.wikipedia.org/wiki/International_Bank_Account_Number",
     "what": "the length and the structure of the national account number, for every country in the registry"
   }
 };
