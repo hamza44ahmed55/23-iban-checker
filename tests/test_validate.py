@@ -31,7 +31,7 @@ class RegistryTests(unittest.TestCase):
     def test_the_registry_carries_its_source_and_the_date_it_was_read(self):
         self.assertIn("SWIFT", registry.SOURCE["source"])
         self.assertEqual(registry.SOURCE["read"], "2026-12-30")
-        self.assertTrue(registry.SOURCE["url"].startswith("https://www.swift.com/"))
+        self.assertEqual(registry.SOURCE["url"], "https://en.wikipedia.org/wiki/International_Bank_Account_Number")
 
     def test_egypt_is_printed_without_spaces_and_britain_in_fours(self):
         self.assertEqual(format_iban("EG380019000500000000263180002"), "EG380019000500000000263180002")
