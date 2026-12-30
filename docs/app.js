@@ -135,7 +135,7 @@ function render() {
   }
 
   const source = document.getElementById("source");
-  source.textContent = `${registry.source.source}, read ${registry.source.read} · ${registry.source.summary_url} · ${registry.source.url}`;
+  source.textContent = `${registry.source.source}, read ${registry.source.read} · ${registry.source.url}`;
 
   const notes = document.getElementById("notes");
   notes.textContent = "";
